@@ -1,0 +1,5 @@
+C:\Users\Admin\Downloads\sonar-scanner-cli-6.1.0.4477-windows-x64\sonar-scanner-6.1.0.4477-windows-x64\bin\sonar-scanner.bat 
+-D"sonar.projectKey=ipaisa"
+-D"sonar.sources=." 
+-D"sonar.host.url=http://localhost:9000" 
+-D"sonar.token=sqp_6a254bfd7b8ef4ccffa829accdec703dce5dc145"

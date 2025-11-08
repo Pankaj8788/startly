@@ -1,0 +1,74 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px;
+    background-color: #f2f2f2;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .header div {
+    font-weight: bold;
+  }
+  
+  .flight-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .airline-logo {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .airline-name {
+    font-weight: bold;
+    margin-left: 10px;
+  }
+  
+  .flight-details {
+    color: #007bff;
+    text-decoration: none;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  
+  .departure-time,
+  .departure-city,
+  .duration-time,
+  .duration-type,
+  .arrival-time,
+  .arrival-city,
+  .price-value,
+  .offer-text {
+    margin-left: 10px;
+  }
+  
+  .offer-text {
+    color: #007bff;
+    font-weight: bold;
+  }
+  
+  .view-fare-button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  
+  .seat-left {
+    color: #007bff;
+    font-weight: bold;
+  }
