@@ -886,7 +886,7 @@ export default function PersistentDrawerLeft() {
                 marginRight: "16px",
               }}
             >
-              iPaisa
+              Startly Ecosystem
             </Typography>
           </Grid>
 
@@ -1117,22 +1117,7 @@ export default function PersistentDrawerLeft() {
                 <MenuItem onClick={handleOpenApplySetuQR}>Apply for PinnacleQR</MenuItem>
                 </>
               )}
-              {/* {userId !== "RE3456" && (
-                <>
-                  <MenuItem
-                    onClick={handleQRCodeOpen}
-                    style={{ color: "black" }}
-                  >
-                    Queen QR Code
-                  </MenuItem>
-                  <MenuItem
-                    onClick={handleRazorQRCodeOpen}
-                    style={{ color: "black" }}
-                  >
-                    King QR Code
-                  </MenuItem>
-                </>
-              )} */}
+             
             </>
           )}
           <MenuItem onClick={handleLogout} style={{ color: "red" }}>
@@ -2182,15 +2167,7 @@ export default function PersistentDrawerLeft() {
                   >
                     <ListItemText primary="IPin Setting" />
                   </ListItemButton>
-                  {/* <ListItemButton onClick={() => handleReportClick('General Setting')}>
-                                    <ListItemText primary="General Setting" />
-                                </ListItemButton>
-                                <ListItemButton onClick={() => handleReportClick('Blogs Updater')}>
-                                    <ListItemText primary="Blogs Updater" />
-                                </ListItemButton>
-                                <ListItemButton onClick={() => handleReportClick('Send SMS')}>
-                                    <ListItemText primary="Send SMS" />
-                                </ListItemButton> */}
+                  
                 </AccordionDetails>
               </Accordion>
               <Divider />
@@ -2218,145 +2195,7 @@ export default function PersistentDrawerLeft() {
         <Box sx={{ flexGrow: 1 }} />
 
         {/* Logout button styled separately at the bottom */}
-      </Drawer>
-      {/* Floating Action Button for New Chat */}
-      {/* <Box position="fixed" bottom={80} right={5} zIndex={1000}>
-        <Tooltip title="Chat with Support">
-          <Fab
-            color="primary"
-            onClick={checkChatAvailability}
-            sx={{
-              boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
-              transition: "all 0.3s",
-              ":hover": {
-                transform: "scale(1.1)",
-              },
-            }}
-          >
-            <AddComment />
-          </Fab>
-        </Tooltip>
-        Modal for Create Support Chat
-        <Dialog
-          open={openModal}
-          onClose={() => setOpenModal(false)}
-          PaperProps={{
-            sx: {
-              borderRadius: 4,
-              p: 2,
-              background: "linear-gradient(135deg, #ffffff, #e3f2fd)",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
-            },
-          }}
-        >
-          <DialogTitle sx={{ fontWeight: "bold", color: "#1976d2" }}>
-            <Box display="flex" alignItems="center" gap={1}>
-              <ChatBubbleOutline color="primary" />
-              Chat Service Availability
-            </Box>
-          </DialogTitle>
-
-          <DialogContent>
-            <Typography sx={{ mb: 1 }}>
-              Our support chat is available from{" "}
-              <strong>10:30 AM to 6:30 PM</strong>.
-            </Typography>
-            <Box display="flex" alignItems="center" gap={1}>
-              {withinTime ? (
-                <>
-                  <Avatar sx={{ bgcolor: "#4caf50", width: 28, height: 28 }}>
-                    <CheckCircleOutline fontSize="small" />
-                  </Avatar>
-                  <Typography color="success.main">
-                    You're within the allowed time. Would you like to start a
-                    chat?
-                  </Typography>
-                </>
-              ) : (
-                <>
-                  <Avatar sx={{ bgcolor: "#f44336", width: 28, height: 28 }}>
-                    <ErrorOutline fontSize="small" />
-                  </Avatar>
-                  <Typography color="error">
-                    You're outside the service hours. Please try again later.
-                  </Typography>
-                </>
-              )}
-            </Box>
-            {withinTime && (
-              <Box mt={2}>
-                <Typography variant="body2" mb={1}>
-                  Select an existing ticket or start a new chat:
-                </Typography>
-                <Select
-                  value={selectedTicketId}
-                  onChange={(e) => setSelectedTicketId(e.target.value)}
-                  displayEmpty
-                  fullWidth
-                  size="small"
-                  sx={{ backgroundColor: "#fff", borderRadius: 2 }}
-                >
-                  <MenuItem value="">Start New Chat</MenuItem>
-                  {ticketList.map((ticket) => (
-                    <MenuItem key={ticket.id} value={ticket.id}>
-                      {`${ticket.id} ${ticket.subject}`}
-                    </MenuItem>
-                  ))}
-                </Select>
-                ⚠️ Important Note to User
-                <Typography
-                  variant="caption"
-                  color="warning.main"
-                  mt={1}
-                  display="block"
-                  fontStyle="italic"
-                >
-                  * If you select a Ticket ID, you'll enter the chat for that
-                  ticket, which may already be closed. To start a fresh chat
-                  session, leave this blank.
-                </Typography>
-              </Box>
-            )}
-          </DialogContent>
-
-          <DialogActions sx={{ justifyContent: "space-between", px: 3, pb: 2 }}>
-            <Button
-              onClick={() => setOpenModal(false)}
-              variant="outlined"
-              color="secondary"
-              sx={{ borderRadius: 2, textTransform: "none" }}
-            >
-              Cancel
-            </Button>
-
-            <Tooltip
-              title={
-                !withinTime ? "Available only between 10:30 AM - 6:30 PM" : ""
-              }
-            >
-              <span>
-                <Button
-                  onClick={() => {
-                    setOpenModal(false);
-                    handleGoToChat();
-                  }}
-                  variant="contained"
-                  color="primary"
-                  disabled={!withinTime}
-                  sx={{
-                    textTransform: "none",
-                    borderRadius: 2,
-                    fontWeight: "bold",
-                    px: 3,
-                  }}
-                >
-                  Start Chat
-                </Button>
-              </span>
-            </Tooltip>
-          </DialogActions>
-        </Dialog>
-      </Box> */}
+      </Drawer>     
     </Box>
   );
 }

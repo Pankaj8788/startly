@@ -304,8 +304,13 @@ import UserMasterTransaction from "./components/Reports/UserMasterTransaction";
 import AllStaticQRTransaction from "./components/Reports/AllStaticQRTransaction";
 import TotalStaticQRReport from "./components/Reports/HierarchyReport/TotalStaticQRReport";
 import { AddBeneficiaryAll } from "./components/Balance/AddBeneficiaryAll";
-
-
+//STARTLY WEBSITE
+import SHeader from "./components/Startlyweb/SHeader";
+import SFooter from "./components/Startlyweb/SFooter";
+import LandingPagestartly from './components/Startlyweb/Website/LandingPagestartly';
+import Privacypolicystartly from "./components/Startlyweb/Policies/Privacypolicystartly";
+import Tearmsandconditionstartly from './components/Startlyweb/Policies/Tearmsandconditionstartly';
+import Refundpolicystartly from './components/Startlyweb/Policies/Refundpolicystartly';
 function App() {
   const navigate = useNavigate();
   const userType = sessionStorage.getItem("uType");
@@ -320,7 +325,7 @@ function App() {
         {/* <Router> */}
         <Layout>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<LandingPagestartly />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/deskcard" element={<DeskCard />} />
             <Route path="/unauthorized" element={<Unauthorized />} />
@@ -333,6 +338,10 @@ function App() {
                 </ProtectedRoute>
               }
             />
+            {/* policy */}
+            <Route path="/privacypolicystartly" element={<Privacypolicystartly />} />
+            <Route path="/tearmsandconditionstartly" element={<Tearmsandconditionstartly />} />
+            <Route path="/refundpolicystartly" element={<Refundpolicystartly />} />
             <Route path="/mobilecheck" element={<MobileNumberInput />} />
             <Route path="/aboutus" element={<Aboutus />} />
             <Route path="/blogs" element={<Blogs />} />

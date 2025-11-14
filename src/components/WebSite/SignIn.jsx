@@ -5,11 +5,14 @@ import {
   Typography,
   TextField,
   Button,
-  CardMedia,
-  Container,
   IconButton,
+  Paper,
+  Divider,
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import LockIcon from "@mui/icons-material/Lock";
+import PhoneIcon from "@mui/icons-material/Phone";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
@@ -17,11 +20,6 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
 import ForgotMpin from "../WebSite/ForgotMpin";
-import iPaisaMobScreenImage from "../Assets/login/iPaisaMobScreen.png";
-import IndianFlag from "../Assets/login/IndianFlag.png";
-import EdsomImg from "../Assets/login/EdsomImg.jpeg";
-import logo from "../Assets/iPaisaLogo/iPaisaLogo2.png";
-import { EdsomIcon, MadeInIndiaIcon } from "../../res/icons";
 
 const validationSchema = Yup.object({
   mobileNumber: Yup.string()
@@ -57,7 +55,6 @@ const SignIn = () => {
   const [showSetMpin, setShowSetMpin] = useState(false);
   const [showOtpValidation, setShowOtpValidation] = useState(false);
   const [mobileNumber, setMobileNumber] = useState("");
-  const [setMpin, setSetMpin] = useState(null);
   const [otpAttempts, setOtpAttempts] = useState(0);
   const [showResendOtp, setShowResendOtp] = useState(false);
   const navigate = useNavigate();
@@ -227,7 +224,7 @@ const SignIn = () => {
         setSubmitting(false);
       }
     },
-    [navigate, setMpin]
+    [navigate]
   );
 
   const validatemobileno = useCallback(async (mobile) => {
@@ -241,9 +238,9 @@ const SignIn = () => {
       setIsMobileValid(isValidMobile);
 
       if (isValidMobile) {
-        setSetMpin(response.data.setMpin); // Store the setMpin value for later use
+        const setMpinValue = response.data.setMpin;
 
-        if (response.data.setMpin === false) {
+        if (setMpinValue === false) {
           setShowOtpValidation(true); // Show OTP validation first
           setShowSetMpin(false);
         } else {
@@ -383,21 +380,38 @@ const SignIn = () => {
   );
 
   return (
-    <Grid container style={{ height: "100vh" }}>
-      {/* <img src={IndianFlag} alt="Indian Flag" style={{
-        position: 'absolute',
-        top: '4%',
-        right: '2%',
-        width: '3%', // Adjust the width as needed
-        height: 'auto'
-      }} /> */}
+    <Grid container style={{ height: "100vh", background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }}>
       <ToastContainer />
-      <Grid item xs={12} md={6} style={leftPanelStyle}>
+      <Grid
+        item
+        xs={12}
+        md={6}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "40px 20px",
+          color: "white",
+        }}
+      >
         <LeftPanel />
       </Grid>
-      <Grid item xs={12} md={6} style={rightPanelStyle}>
+      <Grid
+        item
+        xs={12}
+        md={6}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "40px 20px",
+          backgroundColor: "#f8f9fa",
+        }}
+      >
         <RightPanel
-          handleForgotMpinSuccess={handleForgotMpinSuccess} // Pass the handler
+          handleForgotMpinSuccess={handleForgotMpinSuccess}
           showForgotMpin={showForgotMpin}
           setShowForgotMpin={setShowForgotMpin}
           handleLogin={handleLogin}
@@ -412,7 +426,7 @@ const SignIn = () => {
           handleBackFromOtp={handleBackFromOtp}
           handleBackFromSetMpin={handleBackFromSetMpin}
           setMobileNumber={setMobileNumber}
-          mobileNumber={mobileNumber} // Pass mobileNumber to RightPanel
+          mobileNumber={mobileNumber}
           showResendOtp={showResendOtp}
           otpAttempts={otpAttempts}
         />
@@ -421,30 +435,225 @@ const SignIn = () => {
   );
 };
 
-const leftPanelStyle = {
-  backgroundColor: "#3029d9",
-};
-
-const rightPanelStyle = {
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  flexDirection: "column",
-  padding: "20px",
-};
-
-const LeftPanel = React.memo(() => (
-  <div>
-    <div style={{ textAlign: "center", marginTop: "1%" }}>
-      <img
-        src={iPaisaMobScreenImage}
-        style={{ maxWidth: "62.5%" }}
-        alt="Screenshots"
+// Left Panel - Modern Branding
+const LeftPanel = React.memo(() => {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        height: "100%",
+        maxWidth: "450px",
+        perspective: "1000px",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Animated Background Elements */}
+      <Box
+        sx={{
+          position: "absolute",
+          width: "300px",
+          height: "300px",
+          background: "radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%)",
+          borderRadius: "50%",
+          top: "10%",
+          left: "5%",
+          animation: "float 6s ease-in-out infinite",
+          "@keyframes float": {
+            "0%, 100%": { transform: "translateY(0px)" },
+            "50%": { transform: "translateY(20px)" },
+          },
+        }}
       />
-    </div>
-  </div>
-));
+      <Box
+        sx={{
+          position: "absolute",
+          width: "250px",
+          height: "250px",
+          background: "radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%)",
+          borderRadius: "50%",
+          bottom: "15%",
+          right: "10%",
+          animation: "float 8s ease-in-out infinite reverse",
+        }}
+      />
 
+      {/* Premium Logo Container */}
+      <Box
+        sx={{
+          position: "relative",
+          zIndex: 2,
+          marginBottom: "40px",
+          animation: "slideDown 0.8s ease-out",
+          "@keyframes slideDown": {
+            "0%": { opacity: 0, transform: "translateY(-30px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+        }}
+      >
+        <Box
+          sx={{
+            width: 110,
+            height: 110,
+            borderRadius: "24px",
+            background: "rgba(255, 255, 255, 0.15)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            backdropFilter: "blur(20px)",
+            border: "2px solid rgba(255, 255, 255, 0.25)",
+            boxShadow: "0 8px 40px rgba(0, 0, 0, 0.3)",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          {/* Gradient Border Animation */}
+          <Box
+            sx={{
+              position: "absolute",
+              inset: 0,
+              background: "linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%)",
+              animation: "shimmer 3s infinite",
+              "@keyframes shimmer": {
+                "0%": { transform: "translateX(-100%)" },
+                "100%": { transform: "translateX(100%)" },
+              },
+            }}
+          />
+          <TrendingUpIcon sx={{ fontSize: 64, color: "white", position: "relative", zIndex: 1 }} />
+        </Box>
+      </Box>
+
+      {/* Brand Name and Tagline */}
+      <Typography
+        variant="h2"
+        sx={{
+          color: "white",
+          fontWeight: 800,
+          marginBottom: "12px",
+          textAlign: "center",
+          fontSize: { xs: "2.5rem", md: "3.5rem" },
+          letterSpacing: "-1px",
+          background: "linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.85) 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+          backgroundClip: "text",
+          animation: "fadeInUp 0.8s ease-out 0.2s both",
+          "@keyframes fadeInUp": {
+            "0%": { opacity: 0, transform: "translateY(20px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+        }}
+      >
+        Startly
+      </Typography>
+
+      <Typography
+        sx={{
+          color: "rgba(255, 255, 255, 0.9)",
+          marginBottom: "16px",
+          textAlign: "center",
+          fontWeight: 500,
+          fontSize: "1.15rem",
+          letterSpacing: "1.5px",
+          animation: "fadeInUp 0.8s ease-out 0.3s both",
+          "@keyframes fadeInUp": {
+            "0%": { opacity: 0, transform: "translateY(20px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+        }}
+      >
+        Digital Payments
+      </Typography>
+
+      <Divider
+        sx={{
+          width: "80px",
+          height: "3px",
+          background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)",
+          marginBottom: "40px",
+          borderRadius: "2px",
+          animation: "fadeInUp 0.8s ease-out 0.4s both",
+          "@keyframes fadeInUp": {
+            "0%": { opacity: 0, transform: "translateY(20px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+        }}
+      />
+
+      {/* Company Tagline */}
+      <Typography
+        sx={{
+          color: "rgba(255, 255, 255, 0.75)",
+          marginBottom: "36px",
+          textAlign: "center",
+          fontSize: "0.95rem",
+          fontWeight: 400,
+          maxWidth: "320px",
+          lineHeight: 1.6,
+          animation: "fadeInUp 0.8s ease-out 0.45s both",
+          "@keyframes fadeInUp": {
+            "0%": { opacity: 0, transform: "translateY(20px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+        }}
+      >
+        Secure, Fast & Compliant Digital Payment Solutions for Modern India
+      </Typography>
+
+      {/* Features */}
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "18px",
+          width: "100%",
+          position: "relative",
+          zIndex: 2,
+          animation: "fadeInUp 0.8s ease-out 0.5s both",
+          "@keyframes fadeInUp": {
+            "0%": { opacity: 0, transform: "translateY(20px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+        }}
+      >
+        <FeatureItem icon="⚡" title="Ultra Fast" description="Instant transactions" />
+        <FeatureItem icon="�" title="Bank-Level Security" description="256-bit encryption" />
+        <FeatureItem icon="✅" title="RBI Compliant" description="Fully regulated" />
+      </Box>
+    </Box>
+  );
+});
+
+const FeatureItem = ({ icon, title, description }) => (
+  <Box sx={{ display: "flex", gap: "15px", alignItems: "flex-start" }}>
+    <Typography sx={{ fontSize: "28px" }}>{icon}</Typography>
+    <Box>
+      <Typography
+        sx={{
+          color: "white",
+          fontWeight: 600,
+          marginBottom: "4px",
+        }}
+      >
+        {title}
+      </Typography>
+      <Typography
+        sx={{
+          color: "rgba(255, 255, 255, 0.7)",
+          fontSize: "0.9rem",
+        }}
+      >
+        {description}
+      </Typography>
+    </Box>
+  </Box>
+);
+
+// Right Panel - Sign In Form
 const RightPanel = React.memo(
   ({
     handleForgotMpinSuccess,
@@ -466,112 +675,86 @@ const RightPanel = React.memo(
     showResendOtp,
     otpAttempts,
   }) => (
-    <>
-      {/* <Container style={{ marginTop: 'calc(3% + 56px)' }}>
-  <Grid sx={{  marginTop: {xs: '-13%', md:'-5%'}, marginRight: {xs: '95%', md:'100%'}, display:'flex',         position: 'absolute',
-}}>
-    <EdsomIcon/>
-  </Grid>
-  </Container> */}
+    <Paper
+      elevation={0}
+      sx={{
+        width: "100%",
+        maxWidth: "420px",
+        padding: "40px 30px",
+        borderRadius: "12px",
+        backgroundColor: "white",
+        boxShadow: "0 8px 32px rgba(102, 126, 234, 0.1)",
+      }}
+    >
+      {/* Startly Logo & Header */}
+      {!showForgotMpin && !showOtpValidation && !showSetMpin && (
+        <Box sx={{ textAlign: "center", marginBottom: "30px" }}>
+          <Box
+            sx={{
+              width: 60,
+              height: 60,
+              borderRadius: "12px",
+              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 16px",
+              boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
+            }}
+          >
+            <TrendingUpIcon sx={{ color: "white", fontSize: 32 }} />
+          </Box>
+          <Typography
+            variant="h5"
+            sx={{
+              color: "#667eea",
+              fontWeight: 700,
+              marginBottom: "8px",
+            }}
+          >
+            Startly
+          </Typography>
+          <Typography
+            variant="body2"
+            sx={{
+              color: "#666",
+              marginBottom: "20px",
+            }}
+          >
+            Ecosystem Pvt Ltd
+          </Typography>
+        </Box>
+      )}
 
-      <Box
-        display="flex"
-        justifyContent="space-between"
-        width="100%"
-        alignItems="center"
-        mb={2}
-      >
-        {/* <EdsomIcon style={{ marginRight: 'auto', marginLeft: 0 }} /> */}
-        <img
-          src={EdsomImg}
-          alt="Edsom Logo"
-          style={{
-            marginRight: "auto",
-            marginLeft: 0,
-            width: "7%",
-            height: "auto",
-          }}
+      {showForgotMpin ? (
+        <ForgotMpin handleMpinSuccess={handleForgotMpinSuccess} />
+      ) : showOtpValidation ? (
+        <OtpValidationForm
+          handleValidateOtp={handleValidateOtp}
+          handleResendOtp={handleResendOtp}
+          handleBackFromOtp={handleBackFromOtp}
+          isSubmitting={isSubmitting}
+          showResendOtp={showResendOtp}
+          mobileNumber={mobileNumber}
+          otpAttempts={otpAttempts}
         />
-        <img
-          src={IndianFlag}
-          alt="Indian Flag"
-          style={{
-            width: "6%",
-            height: "auto",
-          }}
+      ) : showSetMpin ? (
+        <SetMpinForm
+          handleSetMpin={handleSetMpin}
+          handleBackFromSetMpin={handleBackFromSetMpin}
+          isSubmitting={isSubmitting}
         />
-      </Box>
-
-      <Box
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        justifyContent="center"
-        width="100%"
-        maxWidth="400px"
-        padding="0px 20px 20px 20px"
-        sx={{ paddingTop: { xs: "", md: "6%" } }}
-      >
-        <CardMedia
-          component="img"
-          image={logo}
-          alt="iPaisa Logo"
-          style={{ backgroundColor: "transparent", borderRadius: "50%" }}
-          sx={{
-            height: { xs: 50, md: 80 },
-            width: { xs: 50, md: 80 },
-            mt: { xs: 1, md: 1 },
-            // marginRight: { xs: "10px", md: "10px" }, // Adjusted to ensure space between logo and text
-          }}
+      ) : (
+        <SignInForm
+          handleLogin={handleLogin}
+          validatemobileno={validatemobileno}
+          isSubmitting={isSubmitting}
+          isMobileValid={isMobileValid}
+          setShowForgotMpin={setShowForgotMpin}
+          setMobileNumber={setMobileNumber}
         />
-        <Typography
-          variant="h5"
-          style={{
-            marginBottom: "1%",
-            color: "#0078FF",
-            fontWeight: "bold",
-            textAlign: "center",
-            marginTop: "1%",
-          }}
-        >
-          Sign In
-        </Typography>
-        <Typography
-          variant="subtitle1"
-          style={{ marginBottom: "2%", textAlign: "center" }}
-        >
-          Welcome to iPaisa
-        </Typography>
-        {showForgotMpin ? (
-          <ForgotMpin handleMpinSuccess={handleForgotMpinSuccess} /> // Pass the handler
-        ) : showOtpValidation ? (
-          <OtpValidationForm
-            handleValidateOtp={handleValidateOtp}
-            handleResendOtp={handleResendOtp}
-            handleBackFromOtp={handleBackFromOtp}
-            isSubmitting={isSubmitting}
-            showResendOtp={showResendOtp}
-            mobileNumber={mobileNumber}
-            otpAttempts={otpAttempts}
-          />
-        ) : showSetMpin ? (
-          <SetMpinForm
-            handleSetMpin={handleSetMpin}
-            handleBackFromSetMpin={handleBackFromSetMpin}
-            isSubmitting={isSubmitting}
-          />
-        ) : (
-          <SignInForm
-            handleLogin={handleLogin}
-            validatemobileno={validatemobileno}
-            isSubmitting={isSubmitting}
-            isMobileValid={isMobileValid}
-            setShowForgotMpin={setShowForgotMpin}
-            setMobileNumber={setMobileNumber}
-          />
-        )}
-      </Box>
-    </>
+      )}
+    </Paper>
   )
 );
 
@@ -591,7 +774,7 @@ const SignInForm = ({
     {({ errors, touched, setFieldValue }) => {
       const handleInputChange = (e, field, maxLength) => {
         const value = e.target.value;
-        const numericValue = value.replace(/\D/g, ""); // Remove non-numeric characters
+        const numericValue = value.replace(/\D/g, "");
 
         if (numericValue.length <= maxLength) {
           setFieldValue(field, numericValue);
@@ -605,107 +788,192 @@ const SignInForm = ({
       };
 
       return (
-        <Form style={{ width: "90%" }} autoComplete="off">
-          <Field
-            as={TextField}
-            variant="outlined"
-            margin="normal"
-            required
-            fullWidth
-            id="mobileNumber"
-            label="Mobile Number"
-            name="mobileNumber"
-            autoComplete="off"
-            autoFocus
-            InputLabelProps={{ shrink: true }}
-            helperText={<ErrorMessage name="mobileNumber" />}
-            error={touched.mobileNumber && Boolean(errors.mobileNumber)}
-            onChange={(e) => handleInputChange(e, "mobileNumber", 10)}
-          />
-          <Field
-            as={TextField}
-            variant="outlined"
-            margin="normal"
-            required
-            fullWidth
-            name="mpin"
-            label="MPIN"
-            type="password"
-            id="mpin"
-            autoComplete="off"
-            InputLabelProps={{ shrink: true }}
-            helperText={<ErrorMessage name="mpin" />}
-            error={touched.mpin && Boolean(errors.mpin)}
-            onChange={(e) => handleInputChange(e, "mpin", 4)}
-          />
-          <Box
-            display="flex"
-            justifyContent="flex-end"
-            width="100%"
-            marginBottom="2%"
-          >
+        <Form style={{ width: "100%" }} autoComplete="off">
+          {/* Mobile Number Input */}
+          <Box sx={{ marginBottom: "20px" }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                marginBottom: "8px",
+              }}
+            >
+              <PhoneIcon sx={{ color: "#667eea", fontSize: 20 }} />
+              <Typography
+                variant="body2"
+                sx={{ fontWeight: 600, color: "#333" }}
+              >
+                Mobile Number
+              </Typography>
+            </Box>
+            <Field
+              as={TextField}
+              variant="outlined"
+              fullWidth
+              id="mobileNumber"
+              name="mobileNumber"
+              placeholder="Enter 10-digit mobile number"
+              autoComplete="off"
+              autoFocus
+              InputLabelProps={{ shrink: true }}
+              helperText={<ErrorMessage name="mobileNumber" />}
+              error={touched.mobileNumber && Boolean(errors.mobileNumber)}
+              onChange={(e) => handleInputChange(e, "mobileNumber", 10)}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "8px",
+                  backgroundColor: "#f5f7ff",
+                  "& fieldset": {
+                    borderColor: "#e0e0e0",
+                  },
+                  "&:hover fieldset": {
+                    borderColor: "#667eea",
+                  },
+                  "&.Mui-focused fieldset": {
+                    borderColor: "#667eea",
+                    borderWidth: "2px",
+                  },
+                },
+              }}
+            />
+          </Box>
+
+          {/* MPIN Input */}
+          <Box sx={{ marginBottom: "16px" }}>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                marginBottom: "8px",
+              }}
+            >
+              <LockIcon sx={{ color: "#667eea", fontSize: 20 }} />
+              <Typography
+                variant="body2"
+                sx={{ fontWeight: 600, color: "#333" }}
+              >
+                MPIN
+              </Typography>
+            </Box>
+            <Field
+              as={TextField}
+              variant="outlined"
+              fullWidth
+              name="mpin"
+              placeholder="Enter 4-digit MPIN"
+              type="password"
+              id="mpin"
+              autoComplete="off"
+              InputLabelProps={{ shrink: true }}
+              helperText={<ErrorMessage name="mpin" />}
+              error={touched.mpin && Boolean(errors.mpin)}
+              onChange={(e) => handleInputChange(e, "mpin", 4)}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "8px",
+                  backgroundColor: "#f5f7ff",
+                  "& fieldset": {
+                    borderColor: "#e0e0e0",
+                  },
+                  "&:hover fieldset": {
+                    borderColor: "#667eea",
+                  },
+                  "&.Mui-focused fieldset": {
+                    borderColor: "#667eea",
+                    borderWidth: "2px",
+                  },
+                },
+              }}
+            />
+          </Box>
+
+          {/* Forgot MPIN Link */}
+          <Box display="flex" justifyContent="flex-end" marginBottom="24px">
             <Button
-              style={{ color: "#0078FF", textTransform: "none" }}
               onClick={() => setShowForgotMpin(true)}
+              sx={{
+                color: "#667eea",
+                textTransform: "none",
+                fontSize: "0.9rem",
+                fontWeight: 500,
+                padding: 0,
+                "&:hover": {
+                  textDecoration: "underline",
+                  backgroundColor: "transparent",
+                },
+              }}
             >
               Forgot MPIN?
             </Button>
           </Box>
+
+          {/* Login Button */}
           <Button
             type="submit"
             fullWidth
             variant="contained"
-            style={{
-              height: "50px",
-              backgroundColor: "#0078FF",
-              borderRadius: "5px",
-              fontWeight: "1000",
+            sx={{
+              height: "48px",
+              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+              borderRadius: "8px",
+              fontWeight: 700,
               textTransform: "none",
+              fontSize: "1rem",
+              boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
+              transition: "all 0.3s ease",
+              "&:hover": {
+                transform: "translateY(-2px)",
+                boxShadow: "0 6px 20px rgba(102, 126, 234, 0.5)",
+              },
+              "&:disabled": {
+                background: "#ccc",
+                boxShadow: "none",
+              },
             }}
             disabled={isSubmitting || isMobileValid === false}
           >
-            Login
+            {isSubmitting ? "Logging in..." : "Sign In"}
           </Button>
-          <Box
-            display="flex"
-            justifyContent="center"
-            width="100%"
-            marginTop="5%"
-          >
-            <MadeInIndiaIcon style={{ width: "15%", height: "auto" }} />
-          </Box>
         </Form>
       );
     }}
   </Formik>
 );
 
-const OtpValidationForm = ({ 
-  handleValidateOtp, 
-  handleResendOtp, 
-  handleBackFromOtp, 
-  isSubmitting, 
-  showResendOtp, 
+const OtpValidationForm = ({
+  handleValidateOtp,
+  handleResendOtp,
+  handleBackFromOtp,
+  isSubmitting,
+  showResendOtp,
   mobileNumber,
-  otpAttempts 
+  otpAttempts,
 }) => (
   <Box style={{ width: "100%" }}>
     {/* Back Button */}
     <Box display="flex" justifyContent="flex-start" width="100%" mb={2}>
-      <IconButton 
+      <IconButton
         onClick={handleBackFromOtp}
-        style={{ color: "#0078FF" }}
+        sx={{
+          color: "#667eea",
+          backgroundColor: "#f5f7ff",
+          "&:hover": {
+            backgroundColor: "#e8ecff",
+          },
+        }}
       >
         <ArrowBackIcon />
       </IconButton>
     </Box>
-    
+
     <Typography
       variant="h6"
-      style={{
-        marginBottom: "2%",
-        color: "#0078FF",
-        fontWeight: "bold",
+      sx={{
+        marginBottom: "8px",
+        color: "#333",
+        fontWeight: 700,
         textAlign: "center",
       }}
     >
@@ -713,15 +981,15 @@ const OtpValidationForm = ({
     </Typography>
     <Typography
       variant="body2"
-      style={{ 
-        marginBottom: "4%", 
+      sx={{
+        marginBottom: "24px",
         textAlign: "center",
-        color: "#666"
+        color: "#666",
       }}
     >
       Enter the 6-digit OTP sent to {mobileNumber}
     </Typography>
-    
+
     <Formik
       initialValues={{ otp: "" }}
       validationSchema={otpValidationSchema}
@@ -731,7 +999,7 @@ const OtpValidationForm = ({
         const handleInputChange = (e) => {
           const value = e.target.value;
           const numericValue = value.replace(/\D/g, "");
-          
+
           if (numericValue.length <= 6) {
             setFieldValue("otp", numericValue);
           }
@@ -748,44 +1016,77 @@ const OtpValidationForm = ({
               id="otp"
               label="Enter OTP"
               name="otp"
+              placeholder="000000"
               autoComplete="off"
               autoFocus
               InputLabelProps={{ shrink: true }}
               helperText={<ErrorMessage name="otp" />}
               error={touched.otp && Boolean(errors.otp)}
               onChange={handleInputChange}
-              inputProps={{ 
+              inputProps={{
                 maxLength: 6,
-                style: { textAlign: "center", fontSize: "18px", letterSpacing: "4px" }
+                style: {
+                  textAlign: "center",
+                  fontSize: "20px",
+                  letterSpacing: "8px",
+                  fontWeight: 600,
+                },
+              }}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: "8px",
+                  backgroundColor: "#f5f7ff",
+                  "& fieldset": {
+                    borderColor: "#e0e0e0",
+                  },
+                  "&:hover fieldset": {
+                    borderColor: "#667eea",
+                  },
+                  "&.Mui-focused fieldset": {
+                    borderColor: "#667eea",
+                    borderWidth: "2px",
+                  },
+                },
               }}
             />
-            
+
             <Button
               type="submit"
               fullWidth
               variant="contained"
-              style={{
-                height: "50px",
-                backgroundColor: "#0078FF",
-                borderRadius: "5px",
-                fontWeight: "1000",
+              sx={{
+                height: "48px",
+                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                borderRadius: "8px",
+                fontWeight: 700,
                 textTransform: "none",
-                marginTop: "16px",
-                marginBottom: "16px"
+                fontSize: "1rem",
+                marginTop: "24px",
+                marginBottom: "16px",
+                boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 6px 20px rgba(102, 126, 234, 0.5)",
+                },
               }}
               disabled={isSubmitting}
             >
               Verify OTP
             </Button>
-            
+
             {showResendOtp && (
               <Box display="flex" justifyContent="center" width="100%">
                 <Button
                   onClick={handleResendOtp}
-                  style={{ 
-                    color: "#0078FF", 
+                  sx={{
+                    color: "#667eea",
                     textTransform: "none",
-                    textDecoration: "underline"
+                    fontSize: "0.95rem",
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                    "&:hover": {
+                      backgroundColor: "transparent",
+                    },
                   }}
                   disabled={isSubmitting}
                 >
@@ -804,26 +1105,32 @@ const SetMpinForm = ({ handleSetMpin, handleBackFromSetMpin, isSubmitting }) => 
   <Box style={{ width: "100%" }}>
     {/* Back Button */}
     <Box display="flex" justifyContent="flex-start" width="100%" mb={2}>
-      <IconButton 
+      <IconButton
         onClick={handleBackFromSetMpin}
-        style={{ color: "#0078FF" }}
+        sx={{
+          color: "#667eea",
+          backgroundColor: "#f5f7ff",
+          "&:hover": {
+            backgroundColor: "#e8ecff",
+          },
+        }}
       >
         <ArrowBackIcon />
       </IconButton>
     </Box>
-    
+
     <Typography
       variant="h6"
-      style={{
-        marginBottom: "2%",
-        color: "#0078FF",
-        fontWeight: "bold",
+      sx={{
+        marginBottom: "24px",
+        color: "#333",
+        fontWeight: 700,
         textAlign: "center",
       }}
     >
       Set Your MPIN
     </Typography>
-    
+
     <Formik
       initialValues={{ newMpin: "", confirmMpin: "" }}
       validationSchema={setMpinSchema}
@@ -832,7 +1139,7 @@ const SetMpinForm = ({ handleSetMpin, handleBackFromSetMpin, isSubmitting }) => 
       {({ errors, touched, setFieldValue }) => {
         const handleInputChange = (e, field, maxLength) => {
           const value = e.target.value;
-          const numericValue = value.replace(/\D/g, ""); // Remove non-numeric characters
+          const numericValue = value.replace(/\D/g, "");
 
           if (numericValue.length <= maxLength) {
             setFieldValue(field, numericValue);
@@ -841,53 +1148,126 @@ const SetMpinForm = ({ handleSetMpin, handleBackFromSetMpin, isSubmitting }) => 
 
         return (
           <Form style={{ width: "100%" }} autoComplete="off">
-          <Field
-            as={TextField}
-            variant="outlined"
-            margin="normal"
-            required
-            fullWidth
-            id="newMpin"
-            label="New MPIN"
-            name="newMpin"
-            type="password"
-            autoComplete="off"
-            InputLabelProps={{ shrink: true }}
-            helperText={<ErrorMessage name="newMpin" />}
-            error={touched.newMpin && Boolean(errors.newMpin)}
-            onChange={(e) => handleInputChange(e, "newMpin", 4)}
-          />
-          <Field
-            as={TextField}
-            variant="outlined"
-            margin="normal"
-            required
-            fullWidth
-            id="confirmMpin"
-            label="Confirm MPIN"
-            name="confirmMpin"
-            type="password"
-            autoComplete="off"
-            InputLabelProps={{ shrink: true }}
-            helperText={<ErrorMessage name="confirmMpin" />}
-            error={touched.confirmMpin && Boolean(errors.confirmMpin)}
-            onChange={(e) => handleInputChange(e, "confirmMpin", 4)}
-          />
-          <Button
-            type="submit"
-            fullWidth
-            variant="contained"
-            style={{
-              height: "50px",
-              backgroundColor: "#0078FF",
-              borderRadius: "5px",
-              fontWeight: "1000",
-              textTransform: "none",
-            }}
-            disabled={isSubmitting}
-          >
-            Set MPIN
-          </Button>
+            <Box sx={{ marginBottom: "20px" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "8px",
+                }}
+              >
+                <LockIcon sx={{ color: "#667eea", fontSize: 20 }} />
+                <Typography
+                  variant="body2"
+                  sx={{ fontWeight: 600, color: "#333" }}
+                >
+                  New MPIN
+                </Typography>
+              </Box>
+              <Field
+                as={TextField}
+                variant="outlined"
+                fullWidth
+                id="newMpin"
+                name="newMpin"
+                placeholder="Enter 4-digit MPIN"
+                type="password"
+                autoComplete="off"
+                InputLabelProps={{ shrink: true }}
+                helperText={<ErrorMessage name="newMpin" />}
+                error={touched.newMpin && Boolean(errors.newMpin)}
+                onChange={(e) => handleInputChange(e, "newMpin", 4)}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "8px",
+                    backgroundColor: "#f5f7ff",
+                    "& fieldset": {
+                      borderColor: "#e0e0e0",
+                    },
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: "2px",
+                    },
+                  },
+                }}
+              />
+            </Box>
+
+            <Box sx={{ marginBottom: "24px" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginBottom: "8px",
+                }}
+              >
+                <LockIcon sx={{ color: "#667eea", fontSize: 20 }} />
+                <Typography
+                  variant="body2"
+                  sx={{ fontWeight: 600, color: "#333" }}
+                >
+                  Confirm MPIN
+                </Typography>
+              </Box>
+              <Field
+                as={TextField}
+                variant="outlined"
+                fullWidth
+                id="confirmMpin"
+                name="confirmMpin"
+                placeholder="Re-enter 4-digit MPIN"
+                type="password"
+                autoComplete="off"
+                InputLabelProps={{ shrink: true }}
+                helperText={<ErrorMessage name="confirmMpin" />}
+                error={touched.confirmMpin && Boolean(errors.confirmMpin)}
+                onChange={(e) => handleInputChange(e, "confirmMpin", 4)}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    borderRadius: "8px",
+                    backgroundColor: "#f5f7ff",
+                    "& fieldset": {
+                      borderColor: "#e0e0e0",
+                    },
+                    "&:hover fieldset": {
+                      borderColor: "#667eea",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "#667eea",
+                      borderWidth: "2px",
+                    },
+                  },
+                }}
+              />
+            </Box>
+
+            <Button
+              type="submit"
+              fullWidth
+              variant="contained"
+              sx={{
+                height: "48px",
+                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                borderRadius: "8px",
+                fontWeight: 700,
+                textTransform: "none",
+                fontSize: "1rem",
+                boxShadow: "0 4px 15px rgba(102, 126, 234, 0.4)",
+                transition: "all 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 6px 20px rgba(102, 126, 234, 0.5)",
+                },
+              }}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Setting MPIN..." : "Set MPIN"}
+            </Button>
           </Form>
         );
       }}
